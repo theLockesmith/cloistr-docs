@@ -68,3 +68,8 @@ smoke-test:
     CLOISTR_DISCOVERY_URL: "https://discover.staging.cloistr.xyz"
     CLOISTR_APP_URL: "https://docs.staging.cloistr.xyz"
     CLOISTR_ENVIRONMENT: "staging"
+  # The shared smoke script, then a check that /config.js is complete and the
+  # page shows no #cloistr-config-error (scripts/smoke-config-check.cjs).
+  script:
+    - node /tmp/smoke.js
+    - node scripts/smoke-config-check.cjs

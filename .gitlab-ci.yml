@@ -56,3 +56,15 @@ build:
 smoke-test:
   extends: .smoke-test
   needs: ["build"]
+  # The image has no address defaults (fails closed): with no CLOISTR_* the
+  # /config.js is empty and an empty CLOISTR_SIGNER_URL leaves the /signer/
+  # proxy without an upstream, so nginx refuses to start. Give the smoke
+  # container staging-shaped values, as a deployment would. Job variables
+  # reach the service container.
+  variables:
+    CLOISTR_RELAY_URL: "wss://relay.staging.cloistr.xyz"
+    CLOISTR_SIGNER_URL: "https://signer.staging.cloistr.xyz"
+    CLOISTR_BLOSSOM_URL: "https://files.staging.cloistr.xyz"
+    CLOISTR_DISCOVERY_URL: "https://discover.staging.cloistr.xyz"
+    CLOISTR_APP_URL: "https://docs.staging.cloistr.xyz"
+    CLOISTR_ENVIRONMENT: "staging"

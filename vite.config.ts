@@ -18,6 +18,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: [],
+    // Full runtime config (hosts under .invalid) before each file and test:
+    // collab-common and @cloistr/ui (0.51) fail closed without /config.js.
+    setupFiles: ['@cloistr/collab-common/testing/setup'],
   },
 })

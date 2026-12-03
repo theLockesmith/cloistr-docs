@@ -68,6 +68,10 @@ smoke-test:
     CLOISTR_DISCOVERY_URL: "https://discover.staging.cloistr.xyz"
     CLOISTR_APP_URL: "https://docs.staging.cloistr.xyz"
     CLOISTR_ENVIRONMENT: "staging"
+    # @cloistr/ui 0.51 takes baseDomain from config, else from a *.cloistr.xyz
+    # hostname. The smoke container is reached as appundertest, so give it.
+    # Deployments leave it empty and keep deriving it from their hostname.
+    CLOISTR_BASE_DOMAIN: "staging.cloistr.xyz"
   # The shared smoke script, then a check that /config.js is complete and the
   # page shows no #cloistr-config-error (scripts/smoke-config-check.cjs).
   script:

@@ -8,7 +8,7 @@
 const { chromium } = require('playwright');
 
 const URL_ = process.env.SMOKE_URL || 'http://appundertest:8080';
-const REQUIRED = ['relayUrl', 'blossomUrl', 'discoveryUrl', 'signerUrl', 'environment'];
+const REQUIRED = ['relayUrl', 'blossomUrl', 'discoveryUrl', 'signerUrl', 'environment', 'baseDomain'];
 
 (async () => {
   const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'] });
